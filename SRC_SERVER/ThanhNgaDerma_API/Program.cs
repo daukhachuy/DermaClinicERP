@@ -1,6 +1,7 @@
 ﻿
 using Microsoft.EntityFrameworkCore;
 using ThanhNgaDerma_Infrastructure.Persistence;
+using ThanhNgaDerma_Infrastructure.DependencyInjection;
 
 namespace ThanhNgaDerma_API
 {
@@ -10,13 +11,9 @@ namespace ThanhNgaDerma_API
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            builder.Services.AddDbContext<ApplicationDbContext>(options =>
-            {
-                options.UseNpgsql(
-                    builder.Configuration.GetConnectionString("DefaultConnection"));
-            });
+            builder.Services.AddInfrastructure(builder.Configuration);
 
-        
+
 
             builder.Services.AddControllers();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
