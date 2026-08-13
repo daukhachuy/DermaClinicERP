@@ -18,21 +18,30 @@ namespace ThanhNgaDerma_Infrastructure.Persistence.Configurations.System
             builder.ToTable("Roles");
 
             builder.Property(x => x.Code)
-                   .HasMaxLength(50)
-                   .IsRequired();
+                .HasMaxLength(50)
+                .IsRequired();
 
             builder.Property(x => x.Name)
-                   .HasMaxLength(200)
-                   .IsRequired();
+                .HasMaxLength(200)
+                .IsRequired();
 
             builder.Property(x => x.Description)
-                   .HasMaxLength(500);
+                .HasMaxLength(500);
+
+            builder.Property(x => x.DisplayOrder)
+                .HasDefaultValue(0);
+
+            builder.Property(x => x.IsSystem)
+                .HasDefaultValue(false);
 
             builder.Property(x => x.IsActive)
-                   .HasDefaultValue(true);
+                .HasDefaultValue(true);
 
             builder.HasIndex(x => x.Code)
-                   .IsUnique();
+                .IsUnique();
+
+            builder.HasIndex(x => x.Name)
+                .IsUnique();
         }
     }
 }

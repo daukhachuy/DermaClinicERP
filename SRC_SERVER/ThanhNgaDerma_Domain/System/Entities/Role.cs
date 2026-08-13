@@ -15,25 +15,47 @@ namespace ThanhNgaDerma_Domain.System.Entities
 
         public string? Description { get; private set; }
 
-        public bool IsActive { get; private set; } = true;
+        public int DisplayOrder { get; private set; }
+
+        public bool IsSystem { get; private set; }
+
+        public bool IsActive { get; private set; }
 
         private Role()
         {
             // EF Core
         }
 
-        public Role(string code, string name, string? description = null)
+        public Role(
+            string code,
+            string name,
+            string? description,
+            int displayOrder,
+            bool isSystem = false)
         {
-            Code = code;
-            Name = name;
-            Description = description;
+            SetCode(code);
+            SetName(name);
+
+            Description = description?.Trim();
+            DisplayOrder = displayOrder;
+            IsSystem = isSystem;
             IsActive = true;
         }
 
-        public void Update(string name, string? description)
+        public void Update(
+            string name,
+            string? description,
+            int displayOrder)
         {
-            Name = name;
-            Description = description;
+            SetName(name);
+
+            Description = description?.Trim();
+            DisplayOrder = displayOrder;
+        }
+
+        public void Enable()
+        {
+            IsActive = true;
         }
 
         public void Disable()
@@ -41,9 +63,30 @@ namespace ThanhNgaDerma_Domain.System.Entities
             IsActive = false;
         }
 
-        public void Enable()
+        private void SetCode(string code)
         {
-            IsActive = true;
-        }   
+            if (string.IsNullOrWhiteSpace(code))
+                throw new ArgumentException("Role code is required.");
+
+            Code = code.Trim().ToUpper();
+        }
+
+        private void SetName(string name)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException("Role name is required.");
+
+            Name = name.Trim();
+        }
+        public void ChangeStatus(bool isActive)
+        {
+            IsActive = isActive;
+        }
+
+        public void Delete()
+        {
+            IsActive = false;
+            DeletedAt = DateTime.UtcNow;
+        }
     }
 }
