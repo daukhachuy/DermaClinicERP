@@ -1,7 +1,12 @@
 ﻿
 using Microsoft.EntityFrameworkCore;
-using ThanhNgaDerma_Infrastructure.Persistence;
+using ThanhNgaDerma_API.Middleware;
+using ThanhNgaDerma_Application.Common.Interfaces;
+using ThanhNgaDerma_Application.DependencyInjection;
+using ThanhNgaDerma_Application.Features.Roles.Rules;
 using ThanhNgaDerma_Infrastructure.DependencyInjection;
+using ThanhNgaDerma_Infrastructure.Persistence;
+
 
 namespace ThanhNgaDerma_API
 {
@@ -10,6 +15,7 @@ namespace ThanhNgaDerma_API
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+            builder.Services.AddApplication();
 
             builder.Services.AddInfrastructure(builder.Configuration);
 
@@ -20,6 +26,7 @@ namespace ThanhNgaDerma_API
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
+            builder.Services.AddScoped<RoleBusinessRules>();
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -30,10 +37,10 @@ namespace ThanhNgaDerma_API
             }
 
             app.UseHttpsRedirection();
-
+            app.UseMiddleware<ExceptionHandlingMiddleware>();
             app.UseAuthorization();
 
-
+            
             app.MapControllers();
 
 

@@ -4,12 +4,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ThanhNgaDerma_Application.Common.Interfaces;
 using ThanhNgaDerma_Domain.Common.Entities;
 using ThanhNgaDerma_Domain.System.Entities;
 
 namespace ThanhNgaDerma_Infrastructure.Persistence
 {
-    public class ApplicationDbContext : DbContext
+    public class ApplicationDbContext : DbContext, IApplicationDbContext
     {
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
        : base(options)
